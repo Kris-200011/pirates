@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082f3d">
+<title>Золотой Киловатт — экспедиция</title>
+<style>
+:root{--sea:#082f3d;--sea2:#105268;--gold:#f5c45e;--gold2:#ffe5a0;--paper:#f8edcf;--ink:#382817;--muted:#735b3d;--green:#347b59;--red:#a84c38}
+*{box-sizing:border-box}body{margin:0;color:#fff4d9;background:radial-gradient(ellipse at 50% 0%,#1d6b79 0,#0b3e50 48%,#061f2c 100%);font-family:Georgia,"Trebuchet MS",sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(14px,4vw,40px);background:#062633eF;border-bottom:1px solid #e8b95a66;backdrop-filter:blur(12px)}
+.brand{font-size:clamp(18px,3vw,26px);font-weight:900;color:var(--gold2);letter-spacing:.04em}.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.pill{border:1px solid #e9bd67aa;border-radius:999px;padding:7px 12px;background:#113f4e;font-size:13px;color:#ffe8b0}
+main{width:min(1180px,94vw);margin:26px auto 60px}.hero{text-align:center;margin:20px auto 28px}.eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.04;margin:10px 0;color:#ffe5a0;text-shadow:0 4px 0 #5b3619,0 8px 24px #0008}.hero p{color:#d7e7dc;max-width:660px;margin:12px auto;line-height:1.55}
+.panel{border:1px solid #e6b95b88;border-radius:22px;background:linear-gradient(145deg,#fff1ce,#e7c98e);color:var(--ink);box-shadow:0 18px 50px #00131d77,inset 0 1px #fff9;overflow:hidden}
+.map-panel{position:relative;padding:14px}.map-wrap{position:relative;border-radius:15px;overflow:hidden;min-height:340px;background:#176173}.map-img{display:block;width:100%;height:min(64vw,590px);min-height:340px;object-fit:cover}.map-shade{position:absolute;inset:0;background:linear-gradient(180deg,#001c2730,transparent 55%,#001c2744);pointer-events:none}
+.map-title{position:absolute;top:18px;left:20px;color:#fff0c1;font-size:clamp(18px,3vw,28px);font-weight:bold;text-shadow:0 2px 6px #000}
+.island-marker{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff0c1;background:#7a431d;color:#fff3ce;border-radius:50%;width:43px;height:43px;box-shadow:0 4px 12px #001b25aa;display:grid;place-items:center;font-weight:bold;transition:.2s}
+.island-marker:hover,.island-marker:focus{transform:translate(-50%,-50%) scale(1.16);background:#e2a63e;color:#2d1b0c}
+.island-marker.done{background:#347b59}.island-marker.locked{filter:grayscale(1);opacity:.62}
+.map-legend{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 4px 2px;color:#5d472d;font-size:13px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 2px 12px}.section-head h2{margin:0;color:#ffe5a0;font-size:24px}.section-head span{font-size:13px;color:#c5d9d4}
+.islands{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.island-card{padding:0;text-align:left;border:1px solid #e9bd67aa;border-radius:16px;overflow:hidden;background:#f8edcf;color:var(--ink);box-shadow:0 8px 20px #00192366;transition:transform .2s,box-shadow .2s}
+.island-card:hover{transform:translateY(-4px);box-shadow:0 14px 26px #00192388}.island-card img{width:100%;height:130px;object-fit:cover;display:block;background:#b8a077}.card-copy{padding:11px 12px 13px}.card-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#98703a}.card-copy h3{margin:4px 0 6px;font-size:16px}.card-copy p{font-size:12px;line-height:1.4;margin:0;color:#6d5638}.card-status{display:inline-block;margin-top:9px;font-size:11px;font-weight:bold;color:#39734d}
+.progress-shell{height:10px;background:#d9c49b;border-radius:99px;overflow:hidden;margin-top:10px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#2c8058,#9bc36b);transition:width .3s}
+footer{text-align:center;color:#aac6c5;font-size:12px;padding:26px}
+.modal{position:fixed;inset:0;z-index:30;background:#00131ddd;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}.modal.show{display:flex}.dialog{width:min(760px,100%);max-height:92vh;overflow:auto;background:var(--paper);color:var(--ink);border:3px solid #b17a35;border-radius:22px;box-shadow:0 20px 70px #0009}.dialog-head{display:flex;gap:16px;align-items:center;padding:18px 20px;background:linear-gradient(120deg,#f6dfaa,#d7b574)}.dialog-head img{width:86px;height:86px;object-fit:cover;border-radius:14px;border:3px solid #fff0ca;box-shadow:0 4px 12px #50351744}.dialog-head h2{margin:0 0 5px;font-size:24px}.dialog-head p{margin:0;color:#725532;font-size:13px}.dialog-body{padding:20px}.story{font-size:16px;line-height:1.6}.question{font-size:19px;font-weight:bold;line-height:1.4;margin:18px 0 12px}.answers{display:grid;gap:9px}.answer{border:1px solid #b99156;border-radius:12px;padding:12px 14px;background:#fff9e9;text-align:left;color:#3b2b1b;transition:.15s}.answer:hover{background:#f4dfb5}.answer.correct{background:#d9edcf;border-color:#4b8c55}.answer.wrong{background:#f4d6c9;border-color:#b65b42}.feedback{min-height:28px;font-weight:bold;margin:12px 0;color:#39734d}.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:999px;padding:11px 18px;font-weight:bold;background:#7b4a22;color:#fff0c1;box-shadow:0 3px 0 #4b2b13}.btn.gold{background:#d99b35;color:#2c1c0c}.btn.ghost{background:transparent;color:#65421e;border:1px solid #a87b43;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}
+.notice{padding:12px;border-radius:12px;background:#e8d7b2;color:#684c2a;font-size:13px;line-height:1.45}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#f7e4b7;color:#382817;border:1px solid #b17a35;padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px #0005;opacity:0;pointer-events:none;transition:.25s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.islands{grid-template-columns:repeat(2,1fr)}.island-card img{height:150px}}
+@media(max-width:520px){.topbar{align-items:flex-start;flex-direction:column}.stats{justify-content:flex-start}.islands{gap:9px}.island-card img{height:112px}.card-copy{padding:9px}.card-copy h3{font-size:14px}.map-img{min-height:290px;height:72vw}.island-marker{width:35px;height:35px;font-size:13px}.dialog-head img{width:66px;height:66px}.dialog-head h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">⚓ ЗОЛОТОЙ КИЛОВАТТ</div>
+  <div class="stats">
+    <div class="pill">⚡ Энергия: <b id="energy">0</b></div>
+    <div class="pill">🪙 Дублоны: <b id="coins">0</b></div>
+    <div class="pill">🏝️ Открыто: <b id="opened">1/8</b></div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">Большая образовательная экспедиция</div>
+    <h1>Тайна Золотого Киловатта</h1>
+    <p>Исследуй архипелаг, помогай его жителям и раскрывай секреты разумного использования энергии. Каждая пройденная локация приближает тебя к главному сокровищу!</p>
+  </section>
+  <section class="panel map-panel">
+    <div class="map-wrap">
+      <img class="map-img" src="https://raw.githubusercontent.com/Kris-200011/pirates/main/map.png" alt="Карта архипелага" onerror="this.style.display='none';document.querySelector('.map-wrap').style.background='linear-gradient(135deg,#287b87,#0d4052)'">
+      <div class="map-shade"></div><div class="map-title">Карта экспедиции</div>
+      <button class="island-marker" style="left:19%;top:68%" onclick="openIsland(0)" aria-label="Открыть Бухту Светлого Маяка">1</button>
+      <button class="island-marker locked" style="left:37%;top:34%" onclick="openIsland(1)" aria-label="Открыть Пещеру Холодных Ветров">2</button>
+      <button class="island-marker locked" style="left:53%;top:72%" onclick="openIsland(2)" aria-label="Открыть Водопад Утекающей Воды">3</button>
+      <button class="island-marker locked" style="left:75%;top:27%" onclick="openIsland(3)" aria-label="Открыть Камбуз Синего Пламени">4</button>
+      <button class="island-marker locked" style="left:84%;top:66%" onclick="openIsland(4)" aria-label="Открыть Утёс Спящих Приборов">5</button>
+      <button class="island-marker locked" style="left:62%;top:19%" onclick="openIsland(5)" aria-label="Открыть Фрегат Транжира">6</button>
+      <button class="island-marker locked" style="left:34%;top:82%" onclick="openIsland(6)" aria-label="Открыть Лагуну Зелёной Энергии">7</button>
+      <button class="island-marker locked" style="left:91%;top:44%" onclick="openIsland(7)" aria-label="Открыть Храм Золотого Киловатта">8</button>
+    </div>
+    <div class="map-legend"><span>🟡 Нажми на номер острова, чтобы начать приключение</span><span id="map-progress">Экспедиция только начинается</span></div>
+  </section>
+  <div class="section-head"><h2>Острова архипелага</h2><span>Выполняй задания по порядку</span></div>
+  <section class="islands" id="island-grid"></section>
+  <section class="section-head"><h2>Журнал капитана</h2><span>Твой путь и достижения</span></section>
+  <section class="panel" style="padding:18px">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <img src="https://raw.githubusercontent.com/Kris-200011/pirates/main/r.png" alt="Корабль экспедиции" style="width:94px;height:78px;object-fit:contain" onerror="this.style.display='none'">
+      <div style="flex:1;min-width:180px"><b id="captain-status">Капитан, команда ждёт приказа!</b><div class="progress-shell"><div class="progress-fill" id="progress"></div></div><small id="progress-label">0 из 8 испытаний пройдено</small></div>
+      <button class="btn ghost" onclick="resetGame()">Начать заново</button>
+    </div>
+  </section>
+</main>
+<footer>Сделано для любознательных путешественников · Прогресс сохраняется на этом устройстве</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if(event.target===this)closeModal()">
+ <div class="dialog">
+  <div class="dialog-head"><img id="npc-img" src="" alt="Персонаж локации"><div><div class="eyebrow" style="color:#80521f" id="island-kicker">Локация 1</div><h2 id="modal-title">Бухта Светлого Маяка</h2><p id="npc-name">Капитан Ампер</p></div></div>
+  <div class="dialog-body">
+   <div class="story" id="story"></div>
+   <div class="question" id="question"></div>
+   <div class="answers" id="answers"></div>
+   <div class="feedback" id="feedback" aria-live="polite"></div>
+   <div class="actions"><button class="btn ghost" onclick="closeModal()">На карту</button><button class="btn gold" id="next-btn" onclick="nextStep()" disabled>Ответить</button></div>
+   <div class="notice" style="margin-top:16px">Подсказка: внимательно читай вопрос. За правильный ответ команда получает энергию и дублоны.</div>
+  </div>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const BASE="https://raw.githubusercontent.com/Kris-200011/pirates/main/";
+const places=[
+ {name:"Бухта Светлого Маяка",npc:"Капитан Ампер",story:"Добро пожаловать в бухту! Маяк помогает кораблям находить путь, но его лампы расходуют много электричества. Капитан Ампер просит выбрать самое разумное решение.",q:"Какой источник энергии лучше всего подойдёт для маяка на солнечном острове?",a:["Солнечные панели","Дизельный генератор, работающий круглые сутки","Оставить все лампы включёнными даже днём"],correct:0,why:"Верно! Солнечные панели превращают солнечный свет в электричество и помогают экономить топливо."},
+ {name:"Пещера Холодных Ветров",npc:"Боцман Теплохват",story:"В пещере живёт холодный ветер. Боцман заметил, что тепло уходит из каюты через щели. Помоги команде сохранить тепло.",q:"Что поможет уменьшить потери тепла в каюте?",a:["Открыть все окна","Утеплить стены и уплотнить окна и двери","Поставить обогреватель у открытого окна"],correct:1,why:"Именно так! Утепление и герметичные окна помогают сохранять тепло и тратить меньше энергии."},
+ {name:"Водопад Утекающей Воды",npc:"Штурман Аквамарина",story:"Штурман Аквамарина нашла водяное колесо у водопада. Поток воды может приносить пользу, если использовать его бережно.",q:"Как называется энергия движущейся воды?",a:["Звуковая энергия","Гидроэнергия","Световая энергия"],correct:1,why:"Правильно! Гидроэлектростанции используют энергию движущейся воды для выработки электричества."},
+ {name:"Камбуз Синего Пламени",npc:"Кок Вольт",story:"На камбузе кок Вольт готовит обед для всей команды. Он хочет расходовать меньше электричества во время готовки.",q:"Какой способ помогает экономить энергию при кипячении воды?",a:["Кипятить полный чайник ради одной чашки","Снимать крышку, чтобы вода быстрее остыла","Наливать столько воды, сколько действительно нужно"],correct:2,why:"Отличный выбор! Если нагревать только нужное количество воды, энергии потребуется меньше."},
+ {name:"Утёс Спящих Приборов",npc:"Изобретательница Искра",story:"Изобретательница Искра обнаружила, что некоторые приборы продолжают расходовать электричество в режиме ожидания.",q:"Что лучше сделать с зарядным устройством, которое не используется?",a:["Отключить его от розетки","Оставить включённым на неделю","Подключить к нему ещё несколько устройств"],correct:0,why:"Верно! Отключение неиспользуемых устройств помогает сократить лишнее потребление электричества."},
+ {name:"Фрегат «Транжира»",npc:"Призрак Скряги Ватта",story:"На старом фрегате Призрак Ватта хранит сундук с расточительными привычками. Разгадай его загадку, чтобы открыть сундук.",q:"Какая лампа обычно расходует меньше электричества при одинаковой яркости?",a:["Лампа накаливания","Светодиодная лампа","Любая лампа расходует одинаково"],correct:1,why:"Точно! Светодиодные лампы обычно эффективнее ламп накаливания и служат дольше."},
+ {name:"Лагуна Зелёной Энергии",npc:"Смотрительница Люмена",story:"В лагуне Смотрительница Люмена показывает команде разные способы получать чистую энергию. Здесь важно помнить: у каждого источника есть свои условия.",q:"Какой источник энергии использует силу ветра?",a:["Ветряная турбина","Угольная печь","Бензиновый двигатель"],correct:0,why:"Да! Ветряные турбины преобразуют энергию ветра в электричество."},
+ {name:"Храм Золотого Киловатта",npc:"Хранитель Энергии",story:"Ты добрался до древнего храма! Хранитель Энергии проверит, усвоила ли команда главное правило экспедиции: энергию нужно использовать разумно.",q:"Что лучше всего описывает ответственное энергопотребление?",a:["Использовать энергию без ограничений","Экономить энергию без ущерба для нужных дел и комфорта","Никогда не пользоваться электричеством"],correct:1,why:"Ты справился! Разумное энергопотребление — это эффективность, забота о ресурсах и отсутствие ненужных потерь."}
+];
+const initial={done:[],energy:0,coins:0};
+let state=loadState(),current=0,selected=-1,answered=false;
+function loadState(){try{const s=JSON.parse(localStorage.getItem("goldenKilowattSave")||"null");if(s&&Array.isArray(s.done))return{done:s.done.filter(n=>Number.isInteger(n)&&n>=0&&n<8),energy:Number(s.energy)||0,coins:Number(s.coins)||0}}catch(e){}return {...initial,done:[]}}
+function save(){try{localStorage.setItem("goldenKilowattSave",JSON.stringify(state))}catch(e){}}
+function unlocked(i){return i===0||state.done.includes(i-1)}
+function render(){
+ document.getElementById("energy").textContent=state.energy;document.getElementById("coins").textContent=state.coins;
+ document.getElementById("opened").textContent=(state.done.length+1>8?8:Math.min(8,state.done.length+1))+"/8";
+ document.getElementById("progress").style.width=(state.done.length/8*100)+"%";
+ document.getElementById("progress-label").textContent=state.done.length+" из 8 испытаний пройдено";
+ document.getElementById("captain-status").textContent=state.done.length===8?"Экспедиция завершена! Ты — хранитель энергии!":"Капитан, команда ждёт приказа!";
+ document.getElementById("map-progress").textContent=state.done.length===8?"Все острова исследованы!":"Пройдено островов: "+state.done.length;
+ document.querySelectorAll(".island-marker").forEach((el,i)=>{el.classList.toggle("done",state.done.includes(i));el.classList.toggle("locked",!unlocked(i))});
+ const grid=document.getElementById("island-grid");grid.innerHTML="";
+ places.forEach((p,i)=>{
+  const b=document.createElement("button");b.className="island-card";b.disabled=!unlocked(i);b.style.opacity=unlocked(i)?1:.65;
+  const img=document.createElement("img");img.src=BASE+"l"+(i+1)+".png";img.alt="Иллюстрация: "+p.name;img.loading="lazy";img.onerror=()=>img.remove();
+  const copy=document.createElement("div");copy.className="card-copy";
+  const kicker=document.createElement("div");kicker.className="card-kicker";kicker.textContent="Остров "+(i+1);
+  const title=document.createElement("h3");title.textContent=p.name;
+  const npc=document.createElement("p");npc.textContent=p.npc;
+  const status=document.createElement("span");status.className="card-status";status.textContent=state.done.includes(i)?"✓ Испытание пройдено":unlocked(i)?"● Доступно":"🔒 Сначала предыдущий остров";
+  copy.append(kicker,title,npc,status);b.append(img,copy);b.onclick=()=>openIsland(i);grid.appendChild(b);
+ });
+}
+function openIsland(i){
+ if(!unlocked(i)){toast("Сначала пройди предыдущее испытание!");return}
+ current=i;selected=-1;answered=state.done.includes(i);
+ const p=places[i];document.getElementById("npc-img").src=BASE+"p"+(i+1)+".png";
+ document.getElementById("island-kicker").textContent="Локация "+(i+1)+" · испытание";
+ document.getElementById("modal-title").textContent=p.name;document.getElementById("npc-name").textContent=p.npc;
+ document.getElementById("story").textContent=p.story;document.getElementById("question").textContent=p.q;
+ const wrap=document.getElementById("answers");wrap.innerHTML="";
+ p.a.forEach((a,j)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+j)+". "+a;b.onclick=()=>choose(j);wrap.appendChild(b)});
+ document.getElementById("feedback").textContent=answered?"Ты уже прошёл это испытание. Можешь повторить его для тренировки.":"Выбери один ответ.";
+ document.getElementById("next-btn").textContent=answered?"Закрыть":"Проверить ответ";document.getElementById("next-btn").disabled=false;
+ document.getElementById("modal").classList.add("show");
+ if(answered){wrap.querySelectorAll("button").forEach((b,j)=>{if(j===p.correct)b.classList.add("correct")})}
+}
+function choose(j){if(answered)return;selected=j;document.querySelectorAll(".answer").forEach((b,i)=>b.style.outline=i===j?"3px solid #b27b30":"none");document.getElementById("next-btn").disabled=false;document.getElementById("next-btn").textContent="Проверить ответ"}
+function nextStep(){
+ if(answered){closeModal();return}
+ if(selected<0){document.getElementById("feedback").textContent="Сначала выбери вариант ответа.";return}
+ const p=places[current],buttons=document.querySelectorAll(".answer");answered=true;
+ if(selected===p.correct){
+  buttons[selected].classList.add("correct");document.getElementById("feedback").textContent="✦ "+p.why;
+  if(!state.done.includes(current)){state.done.push(current);state.energy+=10;state.coins+=25;save();render();toast("Получено: +10 энергии и +25 дублонов!")}
+ }else{
+  buttons[selected].classList.add("wrong");buttons[p.correct].classList.add("correct");
+  document.getElementById("feedback").textContent="Почти! Правильный ответ подсвечен зелёным. "+p.why;
+ }
+ document.getElementById("next-btn").textContent="На карту";
+}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function resetGame(){if(!confirm("Сбросить весь прогресс экспедиции?"))return;state={...initial,done:[]};save();render();toast("Журнал капитана очищен")}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+render();
+</script>
+</body>
+</html>
