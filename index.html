@@ -114,7 +114,16 @@ function render(){
  document.getElementById("map-progress").textContent=state.done.length===8?"Все острова исследованы!":"Пройдено островов: "+state.done.length;
  document.querySelectorAll(".island-marker").forEach((el,i)=>{el.classList.toggle("done",state.done.includes(i));el.classList.toggle("locked",!unlocked(i))});
  const grid=document.getElementById("island-grid");grid.innerHTML="";
- places.forEach((p,i)=>{const b=document.createElement("button");b.className="island-card";b.disabled=!unlocked(i);b.style.opacity=unlocked(i)?1:.65;b.innerHTML='<img src="'+BASE+'l'+(i+1)+'.png" alt="" loading="lazy" onerror="this.style.display=\\'none\\'"><div class="card-copy"><div class="card-kicker">Остров '+(i+1)+'</div><h3>'+p.name+'</h3><p>'+p.npc+'</p><span class="card-status">'+(state.done.includes(i)?"✓ Испытание пройдено":unlocked(i)?"● Доступно":"🔒 Сначала предыдущий остров")+'</span></div>';b.onclick=()=>openIsland(i);grid.appendChild(b)});
+ places.forEach((p,i)=>{
+  const b=document.createElement("button");b.className="island-card";b.disabled=!unlocked(i);b.style.opacity=unlocked(i)?1:.65;
+  const img=document.createElement("img");img.src=BASE+"l"+(i+1)+".png";img.alt="Иллюстрация: "+p.name;img.loading="lazy";img.onerror=()=>img.remove();
+  const copy=document.createElement("div");copy.className="card-copy";
+  const kicker=document.createElement("div");kicker.className="card-kicker";kicker.textContent="Остров "+(i+1);
+  const title=document.createElement("h3");title.textContent=p.name;
+  const npc=document.createElement("p");npc.textContent=p.npc;
+  const status=document.createElement("span");status.className="card-status";status.textContent=state.done.includes(i)?"✓ Испытание пройдено":unlocked(i)?"● Доступно":"🔒 Сначала предыдущий остров";
+  copy.append(kicker,title,npc,status);b.append(img,copy);b.onclick=()=>openIsland(i);grid.appendChild(b);
+ });
 }
 function openIsland(i){
  if(!unlocked(i)){toast("Сначала пройди предыдущее испытание!");return}
